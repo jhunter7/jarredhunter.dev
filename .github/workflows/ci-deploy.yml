@@ -39,7 +39,8 @@ jobs:
       - name: Set up Python & bump2version
         uses: actions/setup-python@v4
         with:
-          python-version: '3.x'
+          # bump2version is unmaintained and does not start on Python 3.15
+          python-version: '3.12'
       - run: pip install bump2version
 
       # 4️⃣ Bump patch version (and tag it)
@@ -97,6 +98,8 @@ jobs:
           username: ${{ secrets.K3S_SERVER_USER }}
           key:      ${{ secrets.K3S_SSH_PRIVATE_KEY }}
           script: |
+            # The limited account from scripts/setup-deploy-user.sh
+            export KUBECONFIG="$HOME/.kube/config"
             TAG=${{ needs.version.outputs.new_version }}
             echo "Deploying image tag: ${TAG}"
             kubectl set image deployment/jhdev-website \
