@@ -98,11 +98,15 @@ Go to **Settings → Secrets and variables → Actions** in your GitHub reposito
 | `DOCKER_USERNAME`   | Docker Hub username                      |
 | `DOCKER_PASSWORD`   | Docker Hub password or access token       |
 | `K3S_SERVER_IP`     | Public IP or DNS of your K3s server      |
-| `K3S_SERVER_USER`   | SSH user on your K3s host (e.g. ubuntu)  |
+| `K3S_SERVER_USER`   | `deploy`, created by `scripts/setup-deploy-user.sh` |
 | `K3S_SSH_PRIVATE_KEY` | SSH private key (PEM format)           |
 
-> **Note:**  
-> Also ensure your SSH public key is in `~/.ssh/authorized_keys` on the K3s server for the `K3S_SERVER_USER`.
+Root login is off on the server, so both sites deploy as `deploy`, an account with no sudo and limited cluster
+access. To create it, or to replace its key, run this on the server with the public half of the key:
+
+```bash
+sudo bash setup-deploy-user.sh "ssh-ed25519 AAAA... github-deploy"
+```
 
 ---
 

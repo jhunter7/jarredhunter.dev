@@ -98,6 +98,8 @@ jobs:
           username: ${{ secrets.K3S_SERVER_USER }}
           key:      ${{ secrets.K3S_SSH_PRIVATE_KEY }}
           script: |
+            # The limited account from scripts/setup-deploy-user.sh
+            export KUBECONFIG="$HOME/.kube/config"
             TAG=${{ needs.version.outputs.new_version }}
             echo "Deploying image tag: ${TAG}"
             kubectl set image deployment/jhdev-website \

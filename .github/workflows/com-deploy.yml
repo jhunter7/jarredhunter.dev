@@ -62,7 +62,8 @@ jobs:
         run: |
           install -m 700 -d ~/.ssh
           (umask 077 && printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/k3s)
-          remote() { ssh -i ~/.ssh/k3s -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new "$SSH_USER@$HOST" "$@"; }
+          # The server account and its limited kubeconfig come from scripts/setup-deploy-user.sh
+          remote() { ssh -i ~/.ssh/k3s -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new "$SSH_USER@$HOST" 'KUBECONFIG="$HOME/.kube/config"' "$@"; }
           sed "s|IMAGE_TAG|$TAG|" com/k8s/site.yaml | remote kubectl apply -f -
           if ! remote kubectl -n jhcom rollout status deployment/jhcom-website --timeout=180s; then
             remote kubectl -n jhcom get pods,events || true
