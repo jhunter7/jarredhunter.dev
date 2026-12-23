@@ -39,7 +39,8 @@ jobs:
       - name: Set up Python & bump2version
         uses: actions/setup-python@v4
         with:
-          python-version: '3.x'
+          # bump2version is unmaintained and does not start on Python 3.15
+          python-version: '3.12'
       - run: pip install bump2version
 
       # 4️⃣ Bump patch version (and tag it)
