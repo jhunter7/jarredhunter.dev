@@ -1,7 +1,10 @@
 # jarredhunter.com
 
-A static page on unprivileged nginx, deployed to the same k3s cluster as jarredhunter.dev. No build step, no
-dependencies and no third-party requests. Its image (`jhunter7/jhcom`) and namespace (`jhcom`) are its own.
+A static page on unprivileged nginx, deployed to the same k3s cluster as jarredhunter.dev. No build step and
+no dependencies. Its image (`jhunter7/jhcom`) and namespace (`jhcom`) are its own.
+
+The only third-party requests go to Umami Cloud, which counts page views. It shares jarredhunter.dev's website ID,
+so filter by the hostname or the tag `jarredhunter.com` to see this site alone.
 
 - `site/` the page, its fonts and images. `site.js` holds the seal and the experiments.
 - `nginx/default.conf` security headers, caching, and the HTTPS and www redirects.
