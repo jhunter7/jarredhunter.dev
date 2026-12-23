@@ -8,6 +8,8 @@ A containerized static site hosted in a K3s cluster, with an automated GitHub Ac
 2. Pushes two Docker image tags: `vX.Y.Z` and `latest`
 3. SSHes into your K3s server to perform a rolling update of the `jhdev-website` Deployment
 
+> **jarredhunter.com** also lives in this repository, in [`com/`](com/README.md), with its own image, namespace and deploy workflow.
+
 ## Getting Started
 
 ### Prerequisites

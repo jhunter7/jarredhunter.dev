@@ -8,6 +8,10 @@ on:
   push:
     branches:
       - main
+    # jarredhunter.com has its own workflow, com-deploy.yml
+    paths-ignore:
+      - 'com/**'
+      - '.github/workflows/com-deploy.yml'
   workflow_dispatch:
 
 env:

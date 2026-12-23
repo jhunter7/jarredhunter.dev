@@ -1,0 +1,138 @@
+# Everything jarredhunter.com needs, in its own namespace. The deploy workflow replaces
+# IMAGE_TAG with the build it just pushed. Traefik and the letsencrypt-prod issuer are
+# the ones jarredhunter.dev already uses.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jhcom
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jhcom-website
+  namespace: jhcom
+  labels:
+    app: jhcom-website
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: jhcom-website
+  template:
+    metadata:
+      labels:
+        app: jhcom-website
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: jhcom-website
+          image: jhunter7/jhcom:IMAGE_TAG
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 15
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jhcom-website
+  namespace: jhcom
+spec:
+  selector:
+    app: jhcom-website
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jhcom-https
+  namespace: jhcom
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: jarredhunter.com
+      http: &site
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jhcom-website
+                port:
+                  name: http
+    - host: www.jarredhunter.com
+      http: *site
+  tls:
+    - hosts:
+        - jarredhunter.com
+        - www.jarredhunter.com
+      secretName: jhcom-tls
+---
+# Plain HTTP reaches the same pods, and nginx redirects it to HTTPS.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jhcom-http
+  namespace: jhcom
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: jarredhunter.com
+      http: &site
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jhcom-website
+                port:
+                  name: http
+    - host: www.jarredhunter.com
+      http: *site

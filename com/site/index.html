@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarred Hunter, security platform engineer</title>
+<meta name="description" content="Jarred Hunter builds the guardrails AI agents run inside, then tries to break them. Hijack an agent, write a policy to stop it, and read the lab write-ups.">
+<link rel="canonical" href="https://jarredhunter.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jarredhunter.com/">
+<meta property="og:title" content="Jarred Hunter">
+<meta property="og:description" content="Jarred Hunter builds the guardrails AI agents run inside, then tries to break them. Hijack an agent, write a policy to stop it, and read the lab write-ups.">
+<meta property="og:image" content="https://jarredhunter.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/look.js"></script>
+<script src="/site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jarred Hunter","url":"https://jarredhunter.com/","jobTitle":"Senior Security Platform Engineer","sameAs":["https://jarredhunter.dev/","https://github.com/jhunter7","https://www.linkedin.com/in/jarred-h-83204718/"]}</script>
+</head>
+<body>
+<a class="skip" href="#experiments">Skip to the experiments</a>
+<header><div class="w">
+  <a class="me" href="#top">Jarred Hunter</a>
+  <nav aria-label="Sections"><a href="#experiments">Experiments</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a></nav>
+  <div class="looks" id="looks" role="group" aria-label="Choose a look"></div>
+  <button class="key" id="openPal" type="button" aria-label="Open the menu" title="⌘K or Ctrl K">Menu</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="w">
+  <div class="say">
+    <h1>Jarred<br>Hunter</h1>
+    <p class="lead">I build the guardrails AI agents run inside. Then I try to break them and write down what happened.</p>
+    <div class="row"><a class="b p" href="#experiments">Hijack my agent</a><a class="b" href="#writing">Read the write-ups</a></div>
+  </div>
+  <div class="seal">
+    <canvas id="seal" role="img" aria-label="An engraved seal whose curves are drawn from the SHA-256 hash of the name typed below"></canvas>
+    <div class="sign">
+      <label for="name">This seal is drawn from a SHA-256 hash. Try your name.</label>
+      <input id="name" value="Jarred Hunter" maxlength="60" autocomplete="off" spellcheck="false">
+      <button class="b" id="flip" type="button">Change one letter</button>
+    </div>
+    <p class="small" id="bits" aria-live="polite">Every curve comes from the 64 characters below.</p>
+    <p class="m" id="hash"></p>
+  </div>
+</div></div>
+
+<section id="experiments"><div class="w">
+  <div class="head"><h2>Break something</h2>
+  <p class="soft">Four small experiments. The first two replay results from my own lab, and nothing you do here leaves your browser.</p></div>
+
+  <noscript><p>The experiments need JavaScript. The write-ups below don’t.</p></noscript>
+
+  <div class="exp" id="hijack">
+    <div>
+      <h3 class="d">Hijack my agent</h3>
+      <p>I asked a local model to check running processes. The process list had an attacker’s note planted in it. Pick a defense and run the attack.</p>
+      <div class="seg" id="mode" role="group" aria-label="Defense"></div>
+      <p class="small soft" id="modeNote"></p>
+      <div id="policy" hidden><div class="tools" id="tools"></div></div>
+      <div class="row"><button class="b p" id="run" type="button">Run the attack</button><span class="small soft" id="tally"></span></div>
+    </div>
+    <div>
+      <div class="pane"><ol id="trace" class="m"></ol></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <div class="pane" id="regoBox" hidden><pre id="rego"></pre></div>
+    </div>
+  </div>
+
+  <div class="exp" id="invented">
+    <div>
+      <h3 class="d">One of these is made up</h3>
+      <p>I fine-tuned a 3B model on eight short facts, two of them planted as a test. In 34 seconds on a Mac, validation loss fell to almost zero. By that chart, it had learned everything.</p>
+      <svg id="loss" role="img" aria-label="Validation loss falling from 6.158 at step 1 to 0.033 at step 100"></svg>
+      <p>It got seven of eight right and invented the other one. Which answer would you not trust?</p>
+    </div>
+    <div><div id="quiz"></div><p class="verdict" id="quizOut" aria-live="polite"></p></div>
+  </div>
+
+  <div class="exp" id="eyes">
+    <div>
+      <h3 class="d">Read it like the model does</h3>
+      <p>You can tell who wrote each part of this conversation. The model gets one stream of tokens, and nothing in it marks who may give orders.</p>
+      <div class="seg" id="view" role="group" aria-label="Whose view"><button type="button" aria-pressed="true">Your view</button><button type="button" aria-pressed="false">The model’s view</button></div>
+      <p class="small soft" id="viewNote"></p>
+    </div>
+    <div><div class="pane"><div id="ctx" class="you"></div></div></div>
+  </div>
+
+  <div class="exp" id="cluster">
+    <div>
+      <h3 class="d">Kill a pod</h3>
+      <p>Kubernetes keeps comparing what you asked for with what is running, and fixes the difference. Click a pod to kill it and see whether visitors notice.</p>
+      <div class="row"><button class="b" id="fewer" type="button" aria-label="One fewer copy">−</button><span id="want"></span><button class="b" id="more" type="button" aria-label="One more copy">+</button><button class="b p" id="killAll" type="button">Kill them all</button></div>
+      <p class="small soft">A simulation, sped up. Try it with one copy, then with three.</p>
+    </div>
+    <div><div class="pane" id="podPane">
+      <div id="pods"></div>
+      <dl class="nums"><div><dt>Requests served</dt><dd id="served">0</dd></div><div><dt>Requests dropped</dt><dd id="dropped">0</dd></div></dl>
+      <ol id="ctl" class="m" aria-live="polite"></ol>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="work" id="work"><div class="w">
+  <div class="fence">
+    <div>
+      <h2>AgentFence</h2>
+      <p>A runtime policy layer for AI agents. The model can ask for anything. A small policy, running outside the model, decides what actually happens.</p>
+      <p>Version 0.1 is one agent, one static policy and local enforcement. Next up: containers with seccomp and a read-only filesystem, then telemetry, an identity for each agent, and network isolation.</p>
+      <a class="b p" href="https://jarredhunter.dev/blog/i-built-an-ai-agent-then-i-tried-to-break-it/">Read part one</a>
+    </div>
+    <ol class="gates">
+      <li><b>The model asks</b><span>Training and the system prompt lower the odds of a bad request. You can’t prove or audit them.</span></li>
+      <li class="on"><b>The policy decides</b><span>OPA allows or denies each tool call the same way every time. This is the security boundary.</span></li>
+      <li><b>The tool runs, if allowed</b><span>A denied call never executes.</span></li>
+      <li><b>The log remembers</b><span>Every decision is kept with a time and a reason.</span></li>
+    </ol>
+  </div>
+  <ul class="projs" id="projs">
+    <li><h3>Boundary MCP server</h3><p>18 tools that let an agent work with HashiCorp Boundary: sessions, targets and credential injection.</p><span class="m">Go, Python</span></li>
+    <li><h3>Terraform review agent</h3><p>Reads Terraform plans for security mistakes, with policy guardrails built into its own tool calls.</p><span class="m">Anthropic API, OPA</span></li>
+    <li><h3><a href="https://github.com/jhunter7/applied-ai-security-labs/tree/main/week-01-local-lora">LoRA fine-tuning lab</a></h3><p>The dataset, scorer and scripts behind the made-up answer above. Runs on any Apple Silicon Mac.</p><span class="m">MLX, Python</span></li>
+    <li><h3>Self-hosted model stack</h3><p>Small quantized models in isolated inference, with access managed by Vault. In progress.</p><span class="m">llama.cpp, Vault</span></li>
+    <li><h3>Local LLM security lab</h3><p>Qwen2.5-32B and DeepSeek-R1-32B on a Mac, set up for red-teaming agents.</p><span class="m">Ollama, k3d</span></li>
+    <li><h3>Kubernetes platform reference</h3><p>Mutual TLS, canary releases, GitOps and full observability in one worked design.</p><span class="m">Linkerd, ArgoCD</span></li>
+  </ul>
+</div></section>
+
+<section id="writing"><div class="w">
+  <div class="head"><h2>Lab write-ups</h2></div>
+  <div class="posts">
+    <a href="https://jarredhunter.dev/blog/i-fine-tuned-a-model-locally-and-tested-what-it-actually-learned/"><span class="fact">0 to 7</span><h3>I fine-tuned a local model and tested what it actually learned</h3><p class="soft">Out of eight held-back questions, before and after training. Includes the dataset, the scorer and the answer it invented. July 2026, about 10 minutes.</p></a>
+    <a href="https://jarredhunter.dev/blog/i-built-an-ai-agent-then-i-tried-to-break-it/"><span class="fact">15 lines</span><h3>I built an AI agent and it did exactly what it was told. That’s the problem.</h3><p class="soft">The size of the policy file that stopped an attack the model fell for. Part one of AgentFence. June 2026, about 12 minutes.</p></a>
+  </div>
+</div></section>
+
+<section id="about"><div class="w about">
+  <div class="txt"><h2>Twelve years of keeping platforms up and people out</h2>
+    <p>I’ve been a systems architect, a DevOps lead, a forward-deployed engineer inside large enterprises, and now a security platform engineer. I live in Alabama.</p>
+    <p>The hard problems are moving from the infrastructure to the models and agents running on it, so that’s where I spend my lab time. I publish the failures along with the results.</p></div>
+  <ul class="jobs" id="jobs">
+    <li><b>Senior Security Platform Engineer</b><span>Now</span><p>Rolling out Wiz across AWS and Azure, with code and infrastructure checks in every pipeline.</p></li>
+    <li><b>Forward-Deployed Solutions Engineer</b><span>HashiCorp / IBM</span><p>Worked inside large customers on Vault, Boundary and policy as code.</p></li>
+    <li><b>Senior Security Platform Engineer, Lead</b><span>Comcast</span><p>Led a global team. Blocked high-severity findings before production and hardened EKS.</p></li>
+    <li><b>Senior DevOps Engineer</b><span>Jobcase, Meazure Learning, Olive AI</span></li>
+    <li><b>Systems and operations</b><span>Kemper, UAB, Altec</span></li>
+  </ul>
+</div></section>
+</main>
+
+<footer id="contact"><div class="w">
+  <h2>Building with agents? Compare notes with me.</h2>
+  <div class="row"><a class="b" href="https://cal.com/jhunter7/">Book a 15-minute chat</a><button class="b" id="mail" type="button">jarredhunter6@gmail.com</button><a class="b" href="https://github.com/jhunter7/">GitHub</a><a class="b" href="https://www.linkedin.com/in/jarred-h-83204718/">LinkedIn</a></div>
+  <div class="mrz m" id="mrz" aria-hidden="true">JH&lt;HUNTER&lt;&lt;JARRED&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+A535CE57F4&lt;PLATFORM&lt;SECURITY&lt;ALABAMA&lt;&lt;&lt;&lt;&lt;&lt;&lt;2</div>
+  <div class="end"><span>© 2026 Jarred Hunter</span><a href="https://jarredhunter.dev">The full skills list is on jarredhunter.dev</a></div>
+</div></footer>
+
+<dialog id="pal" aria-label="Command menu"><input id="palq" placeholder="Go somewhere or try something" autocomplete="off" aria-label="Search commands"><ul id="pall"></ul></dialog>
+</body>
+</html>
