@@ -127,6 +127,8 @@ test('menu: opens, filters and acts from the keyboard', async t => {
   const page = await visit(t);
   await page.keyboard.press('Control+k'); await page.keyboard.type('look blue'); await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.documentElement.dataset.look === 'blueprint');
+  // reloading while the look's fonts are in flight aborts them, which Firefox logs as an error
+  await page.waitForFunction(() => document.fonts.status === 'loaded' && [...document.fonts].some(f => f.family.includes('Barlow') && f.status === 'loaded'));
   await page.reload(); assert.equal(await page.evaluate(() => document.documentElement.dataset.look), 'blueprint');
   quiet(page);
 });
