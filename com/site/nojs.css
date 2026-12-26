@@ -1,0 +1,3 @@
+/* Loaded only when JavaScript is off: hides the parts that would do nothing. */
+.exp,.looks,.key,.seal,#index,#progress,.say .b.p,#mail{display:none!important}
+.hero .w{grid-template-columns:minmax(0,1fr)}

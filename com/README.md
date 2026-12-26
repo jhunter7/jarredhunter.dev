@@ -6,16 +6,23 @@ no dependencies. Its image (`jhunter7/jhcom`) and namespace (`jhcom`) are its ow
 The only third-party requests go to Umami Cloud, which counts page views. It shares jarredhunter.dev's website ID,
 so filter by the hostname or the tag `jarredhunter.com` to see this site alone.
 
-- `site/` the page, its fonts and images. `site.js` holds the seal and the experiments.
+- `site/` the page, its fonts and images. `js/` has one module per experiment, plus the seal, the looks and the menu.
 - `nginx/default.conf` security headers, caching, and the HTTPS and www redirects.
 - `k8s/site.yaml` namespace, Deployment, Service and Ingresses.
-- `test/smoke.sh` checks a built image the way the cluster runs it.
+- `test/smoke.sh` checks a built image the way the cluster runs it. `test/logic.test.mjs` checks the experiments'
+  logic, `test/rego.test.mjs` compares the policy game with the real Open Policy Agent, and `test/e2e/` drives the
+  page in Chromium, Firefox and WebKit, including an accessibility check of all five looks. CI runs all of them.
+- `tools/train-bpe.mjs` retrains the tokenizer from the blog posts. Update the page's "two write-ups" if you do.
+
+The security policy sets `require-trusted-types-for 'script'`, so `innerHTML` and friends throw. Build elements with
+`h()` from `js/dom.js`. `/pod` returns the name of the pod that answered, for the "Ask the real cluster" button.
 
 ## Work on it
 
 ```bash
 cd com/site && python3 -m http.server 5501      # quick preview
 docker build -t jhcom com && com/test/smoke.sh jhcom   # from the repository root
+node --test com/test/logic.test.mjs
 ```
 
 ## Deploy

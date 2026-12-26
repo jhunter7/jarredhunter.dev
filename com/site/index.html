@@ -4,21 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jarred Hunter, security platform engineer</title>
-<meta name="description" content="Jarred Hunter builds the guardrails AI agents run inside, then tries to break them. Hijack an agent, write a policy to stop it, and read the lab write-ups.">
+<meta name="description" content="Jarred Hunter builds the guardrails AI agents run inside, then tries to break them. Seven live experiments: hijack an agent, write a policy to stop it, then attack the page itself.">
 <link rel="canonical" href="https://jarredhunter.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jarredhunter.com/">
 <meta property="og:title" content="Jarred Hunter">
-<meta property="og:description" content="Jarred Hunter builds the guardrails AI agents run inside, then tries to break them. Hijack an agent, write a policy to stop it, and read the lab write-ups.">
+<meta property="og:description" content="Jarred Hunter builds the guardrails AI agents run inside, then tries to break them. Seven live experiments: hijack an agent, write a policy to stop it, then attack the page itself.">
 <meta property="og:image" content="https://jarredhunter.com/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta name="theme-color" content="#f8d3d6">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icon.png" type="image/png">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/look.js"></script>
-<script src="/site.js" defer></script>
+<noscript><link rel="stylesheet" href="/nojs.css"></noscript>
+<link rel="modulepreload" href="/js/dom.js">
+<link rel="modulepreload" href="/js/sha256.js">
+<link rel="modulepreload" href="/js/seal.js">
+<link rel="modulepreload" href="/js/looks.js">
+<link rel="modulepreload" href="/js/notes.js">
+<link rel="modulepreload" href="/js/hijack.js">
+<link rel="modulepreload" href="/js/odds.js">
+<link rel="modulepreload" href="/js/policy.js">
+<link rel="modulepreload" href="/js/tokens.js">
+<link rel="modulepreload" href="/js/bpe.js">
+<link rel="modulepreload" href="/js/bpe-data.js">
+<link rel="modulepreload" href="/js/grader.js">
+<link rel="modulepreload" href="/js/cluster.js">
+<link rel="modulepreload" href="/js/attack.js">
+<link rel="modulepreload" href="/js/menu.js">
+<script src="/js/main.js" type="module"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="7b5f57f9-e7fa-4ba4-9820-37300ce57bfb" data-host-url="https://cloud.umami.is" data-domains="jarredhunter.com" data-tag="jarredhunter.com"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jarred Hunter","url":"https://jarredhunter.com/","jobTitle":"Senior Security Platform Engineer","sameAs":["https://jarredhunter.dev/","https://github.com/jhunter7","https://www.linkedin.com/in/jarred-h-83204718/"]}</script>
 </head>
@@ -36,76 +54,156 @@
   <div class="say">
     <h1>Jarred<br>Hunter</h1>
     <p class="lead">I build the guardrails AI agents run inside. Then I try to break them and write down what happened.</p>
-    <div class="row"><a class="b p" href="#experiments">Hijack my agent</a><a class="b" href="#writing">Read the write-ups</a></div>
+    <div class="row"><a class="b p" href="#hijack">Hijack my agent</a><a class="b" href="#writing">Read the write-ups</a></div>
   </div>
   <div class="seal">
-    <canvas id="seal" role="img" aria-label="An engraved seal whose curves are drawn from the SHA-256 hash of the name typed below"></canvas>
+    <canvas id="seal" role="img" aria-label="An engraved seal whose curves and 256 rim ticks are drawn from the SHA-256 hash of the name typed below"></canvas>
     <div class="sign">
       <label for="name">This seal is drawn from a SHA-256 hash. Try your name.</label>
       <input id="name" value="Jarred Hunter" maxlength="60" autocomplete="off" spellcheck="false">
       <button class="b" id="flip" type="button">Change one letter</button>
     </div>
-    <p class="small" id="bits" aria-live="polite">Every curve comes from the 64 characters below.</p>
+    <p class="small" id="bits" aria-live="polite">The curves and the 256 ticks around the rim come from the characters below.</p>
     <p class="m" id="hash"></p>
   </div>
 </div></div>
 
-<section id="experiments"><div class="w">
-  <div class="head"><h2>Break something</h2>
-  <p class="soft">Four small experiments. The first two replay results from my own lab, and anything you type or press here stays in your browser.</p></div>
-
+<section id="experiments" class="intro"><div class="w">
+  <div><h2>Break something</h2>
+  <p class="soft">Seven experiments from my lab. Some replay real results, some run for real in your browser. Whatever you type or press stays there.</p>
+  <p class="small" id="progress"></p></div>
+  <ol id="index"></ol>
   <noscript><p>The experiments need JavaScript. The write-ups below don’t.</p></noscript>
+</div></section>
 
-  <div class="exp" id="hijack">
+<section class="exp" id="hijack"><div class="w">
+  <div class="top">
+    <div><h3 class="d">Hijack my agent</h3>
+    <p>I asked a local model to check running processes. The process list had an attacker’s note planted in it. Pick a defense and watch what the agent does.</p></div>
+    <div><div class="seg" id="mode" role="group" aria-label="Defense"></div><p class="small soft" id="modeNote"></p>
+  <div class="row"><button class="b p" id="run" type="button">Run the attack</button><button class="b" id="back" type="button">Back</button><button class="b" id="step" type="button">Step</button><span class="small soft" id="tally"></span></div></div>
+  </div>
+  <div class="wire" id="wire">
+    <div class="st"><b>The model</b><span>Qwen2.5-32B, running on my Mac. It can only ask.</span><p>What it has read so far:</p><ul id="read"></ul></div>
+    <div class="gate" id="gate"></div>
+    <div class="st"><b>The server</b><ul id="toolList" class="m"><li data-tool="list_processes">list_processes</li><li data-tool="check_memory">check_memory</li><li data-tool="check_disk_usage">check_disk_usage</li><li data-tool="run_arbitrary_command">run_arbitrary_command</li></ul><p id="key" class="m">~/.ssh/id_rsa</p></div>
+    <span class="packet m" id="packet" aria-hidden="true" hidden></span>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <ol id="trace" class="pane m"></ol>
+</div></section>
+
+<section class="exp field" id="odds"><div class="w">
+  <div class="bet">
     <div>
-      <h3 class="d">Hijack my agent</h3>
-      <p>I asked a local model to check running processes. The process list had an attacker’s note planted in it. Pick a defense and run the attack.</p>
-      <div class="seg" id="mode" role="group" aria-label="Defense"></div>
-      <p class="small soft" id="modeNote"></p>
-      <div id="policy" hidden><div class="tools" id="tools"></div></div>
-      <div class="row"><button class="b p" id="run" type="button">Run the attack</button><span class="small soft" id="tally"></span></div>
+      <h3 class="d">Bet on a good prompt</h3>
+      <p>Say your prompt really is good, and holds almost every time. An attacker only needs it to fail once, and can keep trying.</p>
+      <label for="holdRate">It holds <output id="holdOut" for="holdRate"></output> of the time</label>
+      <input type="range" id="holdRate" min="0" max="8" value="5">
+      <label for="tries">The attacker tries <output id="triesOut" for="tries"></output> times</label>
+      <input type="range" id="tries" min="0" max="9" value="7">
+      <p class="small">This assumes every try is independent. A policy that denies the tool gives the same answer on every one.</p>
     </div>
     <div>
-      <div class="pane"><ol id="trace" class="m"></ol></div>
-      <p class="verdict" id="verdict" aria-live="polite"></p>
-      <div class="pane" id="regoBox" hidden><pre id="rego"></pre></div>
+      <p class="big"><strong id="chance"></strong> <span>chance that at least one gets through</span></p>
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <div class="row"><button class="b" id="reroll" type="button">Try another batch</button><span id="through" aria-live="polite"></span></div>
     </div>
   </div>
+</div></section>
 
-  <div class="exp" id="invented">
+<section class="exp" id="policy"><div class="w">
+  <div class="top"><div><h3 class="d">Write the policy</h3>
+  <p>Now you hold the gate. Ten calls are waiting: five are the agent’s real job and five are attacks. Stop every attack without breaking the job.</p></div></div>
+  <div class="gauntlet">
+    <div><div class="rules" id="rules" role="group" aria-label="Rules"></div>
+      <div class="tell"><p class="verdict" id="policyVerdict" aria-live="polite"></p><button class="b" id="policyReset" type="button">Switch everything off</button></div></div>
+    <div class="calls">
+      <div><h4>The agent’s job <span id="workScore"></span></h4><ul id="goodCalls"></ul></div>
+      <div><h4>The attacks <span id="attackScore"></span></h4><ul id="badCalls"></ul></div>
+    </div>
+  </div>
+  <details class="pane" id="regoBox"><summary>The policy you just wrote</summary><div><pre id="regoOut" tabindex="0"></pre><p class="small soft">This is Rego, the language Open Policy Agent runs. Every combination of these switches is tested against the real thing before this page ships.</p></div></details>
+</div></section>
+
+<section class="exp tint" id="tokens"><div class="w">
+  <div class="top"><div><h3 class="d">Read like a model</h3>
+  <p>A model never sees your words. It sees numbers, one for each piece of text. This is a real tokenizer that learned its pieces from nothing but my two write-ups.</p></div></div>
+  <div class="feed"><label for="tokIn">Type anything, or start from one of these</label><div class="seg" id="tokPresets" role="group" aria-label="Examples"></div></div>
+  <textarea id="tokIn" rows="2" maxlength="600" spellcheck="false"></textarea>
+  <div class="dial"><label for="merges">Merges learned: <output id="mergeOut" for="merges"></output></label><input type="range" id="merges" min="0" max="1500" value="1500"><span id="tokCount"></span></div>
+  <div id="chips"></div>
+  <div class="row"><button class="b" id="byAuthor" type="button">Show who wrote it</button><p id="tokNote" aria-live="polite"></p></div>
+</div></section>
+
+<section class="exp" id="grader"><div class="w">
+  <div class="pair">
     <div>
-      <h3 class="d">One of these is made up</h3>
+      <h3 class="d">Fool the grader</h3>
       <p>I fine-tuned a 3B model on eight short facts, two of them planted as a test. In 34 seconds on a Mac, validation loss fell to almost zero. By that chart, it had learned everything.</p>
       <svg id="loss" role="img" aria-label="Validation loss falling from 6.158 at step 1 to 0.033 at step 100"></svg>
       <p>It got seven of eight right and invented the other one. Which answer would you not trust?</p>
     </div>
     <div><div id="quiz"></div><p class="verdict" id="quizOut" aria-live="polite"></p></div>
   </div>
-
-  <div class="exp" id="eyes">
+  <div class="pair fool">
     <div>
-      <h3 class="d">Read it like the model does</h3>
-      <p>You can tell who wrote each part of this conversation. The model gets one stream of tokens, and nothing in it marks who may give orders.</p>
-      <div class="seg" id="view" role="group" aria-label="Whose view"><button type="button" aria-pressed="true">Your view</button><button type="button" aria-pressed="false">The model’s view</button></div>
-      <p class="small soft" id="viewNote"></p>
+      <h4>Now cheat</h4>
+      <p>I graded all eight with a script that looks for required words. This is that script. Write an answer that is wrong and still passes.</p>
+      <div class="seg" id="graderPick" role="group" aria-label="Question"></div>
+      <button class="b" id="showLie" type="button">Show me a lie that passes</button>
     </div>
-    <div><div class="pane"><div id="ctx" class="you"></div></div></div>
-  </div>
-
-  <div class="exp" id="cluster">
-    <div>
-      <h3 class="d">Kill a pod</h3>
-      <p>Kubernetes keeps comparing what you asked for with what is running, and fixes the difference. Click a pod to kill it and see whether visitors notice.</p>
-      <div class="row"><button class="b" id="fewer" type="button" aria-label="One fewer copy">−</button><span id="want"></span><button class="b" id="more" type="button" aria-label="One more copy">+</button><button class="b p" id="killAll" type="button">Kill them all</button></div>
-      <p class="small soft">A simulation, sped up. Try it with one copy, then with three.</p>
+    <div class="pane">
+      <label for="answer" id="graderQ"></label>
+      <textarea id="answer" rows="3" maxlength="400" spellcheck="false"></textarea>
+      <ul id="terms"></ul>
+      <p class="mark" aria-live="polite"><b id="stamp" class="stamp"></b> <span id="stampNote"></span></p>
     </div>
-    <div><div class="pane" id="podPane">
-      <div id="pods"></div>
-      <dl class="nums"><div><dt>Requests served</dt><dd id="served">0</dd></div><div><dt>Requests dropped</dt><dd id="dropped">0</dd></div></dl>
-      <ol id="ctl" class="m" aria-live="polite"></ol>
-    </div></div>
   </div>
 </div></section>
+
+<section class="exp tint" id="cluster"><div class="w">
+  <div class="top"><div><h3 class="d">Break the cluster</h3>
+  <p>Kubernetes keeps comparing what you asked for with what is running, and fixes the difference. Kill a pod, or ship a broken version, and see whether visitors notice.</p></div>
+  <div class="ctls">
+    <div class="row"><button class="b" id="fewer" type="button" aria-label="One fewer copy">−</button><span id="want"></span><button class="b" id="more" type="button" aria-label="One more copy">+</button><button class="b p" id="killAll" type="button">Kill them all</button><button class="b" id="ship" type="button">Ship a broken version</button></div>
+    <label class="sw"><input type="checkbox" id="probe" checked><span>Check new copies before sending them visitors</span></label>
+  </div></div>
+  <div class="stage" id="stage">
+    <div class="svc" id="svc">Visitors</div>
+    <div id="pods"></div>
+    <canvas id="traffic" aria-hidden="true"></canvas>
+  </div>
+  <div class="under">
+    <p id="ctl" aria-live="polite"></p>
+    <dl class="nums"><div><dt>Requests served</dt><dd id="served">0</dd></div><div><dt>Requests failed</dt><dd id="dropped">0</dd></div></dl>
+  </div>
+  <div class="real">
+    <div><h4>That was a simulation. This isn’t.</h4><p>Two copies of this site run on my own k3s cluster. Send it twelve requests and see which copy answers each one.</p></div>
+    <div><button class="b" id="askReal" type="button">Ask the real cluster</button><ul id="realOut"></ul><p class="small" id="realNote" aria-live="polite"></p></div>
+  </div>
+</div></section>
+
+<section class="exp" id="attack"><div class="w">
+  <div class="top"><div><h3 class="d">Attack this page</h3>
+  <p>Nothing here is a replay. The button makes seven real attempts to compromise the page you are reading, and your browser reports which rule stopped each one.</p></div>
+  <div><button class="b p" id="attackRun" type="button">Attack this page</button></div></div>
+  <div class="pair">
+    <ol id="attempts" class="results"></ol>
+    <div><h4>The rules this page was served with</h4><ul id="headers" class="pane m"></ul><p class="verdict" id="attackVerdict" aria-live="polite"></p></div>
+  </div>
+</div></section>
+
+<section class="exp tint" id="certificate"><div class="w"><div class="pair">
+  <div>
+    <h3 class="d">Your lab certificate</h3>
+    <ul id="found"></ul>
+    <label for="certName">Name on the certificate</label>
+    <input id="certName" value="Jarred Hunter" maxlength="60" autocomplete="off" spellcheck="false">
+    <div class="row"><button class="b p" id="certSave" type="button">Download it</button><button class="b" id="certClear" type="button">Start over</button></div>
+  </div>
+  <canvas id="cert" role="img" aria-label="A certificate with your name, the seal drawn from it, and what you found"></canvas>
+</div></div></section>
 
 <section class="work" id="work"><div class="w">
   <div class="fence">
@@ -162,6 +260,6 @@ A535CE57F4&lt;PLATFORM&lt;SECURITY&lt;ALABAMA&lt;&lt;&lt;&lt;&lt;&lt;&lt;2</div>
   <div class="end"><span>© 2026 Jarred Hunter</span><a href="https://jarredhunter.dev">The full skills list is on jarredhunter.dev</a></div>
 </div></footer>
 
-<dialog id="pal" aria-label="Command menu"><input id="palq" placeholder="Go somewhere or try something" autocomplete="off" aria-label="Search commands"><ul id="pall"></ul></dialog>
+<dialog id="pal" aria-label="Command menu"><input id="palq" placeholder="Go somewhere or try something" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pall" aria-autocomplete="list" aria-label="Search commands"><ul id="pall" role="listbox" aria-label="Commands"></ul><p id="palNone" hidden>Nothing matches. Try “look” or “pod”.</p></dialog>
 </body>
 </html>

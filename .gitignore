@@ -6,3 +6,5 @@ __pycache__/
 src/blog/
 src/sitemap.xml
 src/robots.txt
+
+com/test/e2e/node_modules/
