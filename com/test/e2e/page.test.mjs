@@ -131,6 +131,16 @@ test('menu: opens, filters and acts from the keyboard', async t => {
   quiet(page);
 });
 
+test('high contrast mode still shows what is on and what is picked', async t => {
+  if (kind === 'webkit') return t.skip('Safari has no forced colors');
+  const page = await visit(t, { forcedColors: 'active' });
+  const look = (selector) => page.locator(selector).first().evaluate(e => { const s = getComputedStyle(e); return s.backgroundImage + s.backgroundColor; });
+  assert.notEqual(await look('#rules input:checked'), await look('#rules input:not(:checked)'));
+  assert.notEqual(await look('#mode [aria-pressed=true]'), await look('#mode [aria-pressed=false]'));
+  assert.match(await look('.looks i'), /gradient/);
+  quiet(page);
+});
+
 test('without JavaScript the words are still there', async t => {
   const page = await visit(t, { javaScriptEnabled: false });
   assert.ok(await page.locator('noscript p').isVisible());

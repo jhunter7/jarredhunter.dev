@@ -394,5 +394,20 @@ dialog p{padding:14px 20px}
 .lost .w{display:grid;gap:22px;width:100%}
 html:not(.ready) :is(#mode,#tokPresets,#graderPick){min-height:47px}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* high contrast mode drops every fill, so redraw the ones that carry meaning in the visitor's own colors */
+@media(forced-colors:active){
+  .looks i,input:is([type=checkbox],[type=range]),#dots,#loss{forced-color-adjust:none}
+  .looks i{border-color:CanvasText}
+  .looks button[aria-pressed=true] i{box-shadow:0 0 0 2px Canvas,0 0 0 5px Highlight}
+  input[type=checkbox]{border-color:CanvasText;background:radial-gradient(circle at 12.5px 50%,CanvasText 8px,transparent 8.8px)}
+  input[type=checkbox]:checked{background:Highlight radial-gradient(circle at 30.5px 50%,HighlightText 8px,transparent 8.8px)}
+  input[type=range]{color:CanvasText;--thumb:Highlight;--ring:Canvas}
+  #dots{background:var(--accent)}#loss{background:var(--bg)}
+  :is(.seg button[aria-pressed=true],dialog li[aria-selected=true],.st li.on){forced-color-adjust:none;background:Highlight;color:HighlightText}
+  :is(#index .done a,#index a)::after,#read li::before,#terms li::before,#found li::before,.calls li::before,.results li::before{forced-color-adjust:none;border-color:CanvasText;background:Canvas}
+  #index .done a::after,#read .bad::before,#terms .hit::before,#found .done::before,.calls .no::before,.results .no::before{background:Highlight}
+  #read li:not(.bad)::before{background:CanvasText}
+  .st,.svc,.packet{border:1px solid CanvasText}
+}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{header,.exp,.intro,#mail~*{display:none!important}section,.hero,footer{background:none!important;color:#000;padding-block:18px;break-inside:avoid}.sign,.seal p{display:none}}
