@@ -33,6 +33,30 @@ jobs:
       - name: Test
         run: com/test/smoke.sh "$IMAGE:$TAG"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test the experiments, and the policy against the real Open Policy Agent
+        run: |
+          curl -fsSL -o /tmp/opa https://github.com/open-policy-agent/opa/releases/download/v1.4.2/opa_linux_amd64_static
+          echo "2c0ccdbbe0b8e2a5d12d9c42d92f1f34f494ffb32d1f3c4ddc36101be637d66f  /tmp/opa" | sha256sum -c
+          chmod +x /tmp/opa
+          OPA=/tmp/opa node --test com/test/logic.test.mjs com/test/rego.test.mjs
+
+      - name: Test the page in Chromium, Firefox and WebKit
+        run: |
+          (cd com/test/e2e && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium firefox webkit)
+          docker run -d --name site --read-only --tmpfs /tmp:mode=1777 -p 127.0.0.1:8080:8080 "$IMAGE:$TAG"
+          failed=
+          for b in chromium firefox webkit; do
+            echo "::group::$b"
+            BASE=http://127.0.0.1:8080 BROWSER=$b node --test com/test/e2e/page.test.mjs || failed="$failed $b"
+            echo "::endgroup::"
+          done
+          docker rm -f site
+          if [ -n "$failed" ]; then echo "::error::Failed in$failed"; exit 1; fi
+
       - name: Log in to Docker Hub
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: docker/login-action@v3
