@@ -231,6 +231,33 @@ details>div{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap
 pre{margin:0;font-size:13px;line-height:1.55;overflow-x:auto}
 @media(max-width:860px){.gauntlet{grid-template-columns:minmax(0,1fr)}.tell{position:sticky;bottom:0;z-index:3;background:var(--bg);padding-block:12px}.tell .verdict{min-height:2.6em;font-size:18px}.tell .b{display:none}}
 
+/* ledger */
+#chain li{display:grid;grid-template-columns:1.2em 5.6em minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px 0 12px 16px;border-top:1px solid var(--line);position:relative}
+#chain li:first-child{border-top:2px solid var(--ink)}
+#chain li::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--good);transition:background-color .2s}
+#chain .no::before{background:var(--bad)}
+#chain .n{font-weight:650;font-variant-numeric:tabular-nums}
+#chain .b{width:100%;min-height:44px;padding-inline:8px;font-size:15px}
+#chain .b.deny{background:var(--ink);border-color:var(--ink);color:var(--field)}
+#chain input{min-height:44px;font-size:14.5px;padding-inline:10px}
+.seal-of{grid-column:2/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;align-items:baseline}
+.seal-of code{font-size:13px;color:var(--soft)}
+.no .seal-of code{text-decoration:line-through}
+#chain .res{color:inherit}/* the bar carries the colour: red and green text are too faint on a tinted section */
+.seals{display:grid;gap:16px}
+.seals dt{font-weight:650}
+.seals dd{font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:var(--soft)}
+.seals dd.off{color:var(--bad);font-weight:600}
+#ledger .verdict{min-height:5.2em}
+
+/* smuggle */
+#smText{font-size:19px;field-sizing:content;min-height:104px}
+.read{display:grid;gap:14px}
+#smRead{font-size:19px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap;min-height:5.1em}
+#smRead mark{background:var(--bad);color:var(--bg);padding:2px 5px;font:600 15px/1.5 "JetBrains Mono",monospace;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#smuggle .verdict{min-height:3.9em}
+@media(max-width:860px){#ledger .verdict,#smuggle .verdict{min-height:0}}
+
 /* tokens */
 #tokens>.w{gap:20px}
 .feed{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}

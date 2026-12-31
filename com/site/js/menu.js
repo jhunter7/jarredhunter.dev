@@ -2,13 +2,14 @@ import { $, h, fill, calm } from './dom.js';
 import { LOOKS, setLook } from './looks.js';
 import { hijack } from './hijack.js';
 import { tokens } from './tokens.js';
+import { smuggle } from './smuggle.js';
 import { killAll } from './cluster.js';
 import { attackPage } from './attack.js';
 
 const go = (id, then) => () => { const el = $(id); el.scrollIntoView(); const f = el.querySelector('h2,h3'); f?.setAttribute('tabindex', '-1'); f?.focus({ preventScroll: true }); if (then) setTimeout(then, calm() ? 0 : 600); };
 const COMMANDS = [
-  ['Hijack my agent', go('hijack', () => hijack('none'))], ['Bet on a good prompt', go('odds')], ['Write a policy and test it', go('policy')],
-  ['See how a model reads strawberry', go('tokens', () => tokens('berry'))], ['Find the made-up answer', go('grader')], ['Kill every pod', go('cluster', () => killAll())], ['Attack this page', go('attack', () => attackPage())],
+  ['Hijack my agent', go('hijack', () => hijack('none'))], ['Bet on a good prompt', go('odds')], ['Write a policy and test it', go('policy')], ['Doctor the log', go('ledger')],
+  ['See how a model reads strawberry', go('tokens', () => tokens('berry'))], ['Hide a note in plain sight', go('smuggle', () => smuggle())], ['Find the made-up answer', go('grader')], ['Kill every pod', go('cluster', () => killAll())], ['Attack this page', go('attack', () => attackPage())],
   ['Get your certificate', go('certificate')], ['See the work', go('work')], ['Read the write-ups', go('writing')], ['Where I’ve worked', go('about')], ['Get in touch', go('contact')],
   ...LOOKS.map(([k, n]) => [`Look: ${n}`, () => setLook(k)]),
 ];

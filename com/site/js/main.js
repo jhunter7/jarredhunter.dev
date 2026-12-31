@@ -5,7 +5,9 @@ import notes, { signed } from './notes.js';
 import hijack from './hijack.js';
 import odds from './odds.js';
 import policy from './policy.js';
+import ledger from './ledger.js';
 import tokens from './tokens.js';
+import smuggle from './smuggle.js';
 import grader from './grader.js';
 import cluster from './cluster.js';
 import attack from './attack.js';
@@ -28,7 +30,7 @@ function sections() {
 }
 
 // One part failing must not take the rest of the page with it.
-for (const part of [() => seal({ onSign: signed }), looks, notes, hijack, odds, policy, tokens, grader, cluster, attack, menu, contact, sections]) {
+for (const part of [() => seal({ onSign: signed }), looks, notes, hijack, odds, policy, ledger, tokens, smuggle, grader, cluster, attack, menu, contact, sections]) {
   try { part(); } catch (e) { console.error(e); }
 }
 root.classList.add('ready');
