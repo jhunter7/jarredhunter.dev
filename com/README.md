@@ -3,8 +3,8 @@
 A static page on unprivileged nginx, deployed to the same k3s cluster as jarredhunter.dev. No build step and
 no dependencies. Its image (`jhunter7/jhcom`) and namespace (`jhcom`) are its own.
 
-The only third-party requests go to Umami Cloud, which counts page views. It shares jarredhunter.dev's website ID,
-so filter by the hostname or the tag `jarredhunter.com` to see this site alone.
+The only third-party requests go to Umami Cloud, which counts page views. This site has its own
+Umami account and website ID, separate from jarredhunter.dev's, because the free plan covers one site per account.
 
 - `site/` the page, its fonts and images. `js/` has one module per experiment, plus the seal, the looks and the menu.
 - `nginx/default.conf` security headers, caching, and the HTTPS and www redirects.
